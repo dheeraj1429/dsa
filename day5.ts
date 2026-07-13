@@ -158,3 +158,28 @@ class StockSpan {
 let stockSpan = new StockSpan();
 stockSpan.perform([100, 80, 60, 70, 60, 75, 85]);
 console.log(stockSpan.span, stockSpan.stack);
+
+function previousSmaller(nums: Array<number>): Array<number> {
+  if (nums.length === 0 || nums.length === 1) {
+    return [-1];
+  }
+  let res: Array<number> = [-1];
+  let stack: Array<number> = [nums[nums.length - 1]];
+  for (let i = 1; i < nums.length; i++) {
+    if (stack[stack.length - 1] > nums[i]) {
+      while (stack.length > 0 && stack[stack.length - 1] > nums[i]) {
+        stack.pop();
+      }
+      if (stack.length > 0) {
+        res.push(stack[stack.length - 1]);
+      } else {
+        res.push(-1);
+      }
+    } else {
+      res.push(stack[stack.length - 1]);
+    }
+    stack.push(nums[i]);
+  }
+  return res;
+}
+console.log(previousSmaller([3, 1, 0, 8, 6]));
