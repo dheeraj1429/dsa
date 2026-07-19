@@ -183,3 +183,33 @@ function previousSmaller(nums: Array<number>): Array<number> {
   return res;
 }
 console.log(previousSmaller([3, 1, 0, 8, 6]));
+
+function nextGreaterElements(nums: number[]): number[] {
+    let res: number[] = [];
+    let st: number[] = [];
+    let length = nums.length;
+    nums = [...nums, ...nums];
+    console.log(nums)
+    const top = () => st.length > 0 ? st[st.length - 1] : -1;
+    for(let i = nums.length-1;i >= 0;i--) {
+        if(nums[i] >= top()) {
+            while(st.length > 0 && nums[i] >= top()) {
+                st.pop()
+            }
+            if(st.length > 0 && nums[i] < top()) {
+                res[i] = top()
+            } else {
+                res[i] = -1
+            }
+        } else {
+            res[i] = top()
+        }
+        if(nums[i] > top()) {
+            st.push(nums[i])
+        }
+    }
+    // return res.slice(0, length);
+    return res
+};
+
+console.log(nextGreaterElements([1,2,1]))
