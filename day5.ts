@@ -185,31 +185,78 @@ function previousSmaller(nums: Array<number>): Array<number> {
 console.log(previousSmaller([3, 1, 0, 8, 6]));
 
 function nextGreaterElements(nums: number[]): number[] {
-    let res: number[] = [];
-    let st: number[] = [];
-    let length = nums.length;
-    nums = [...nums, ...nums];
-    console.log(nums)
-    const top = () => st.length > 0 ? st[st.length - 1] : -1;
-    for(let i = nums.length-1;i >= 0;i--) {
-        if(nums[i] >= top()) {
-            while(st.length > 0 && nums[i] >= top()) {
-                st.pop()
-            }
-            if(st.length > 0 && nums[i] < top()) {
-                res[i] = top()
-            } else {
-                res[i] = -1
-            }
-        } else {
-            res[i] = top()
-        }
-        if(nums[i] > top()) {
-            st.push(nums[i])
-        }
+  let res: number[] = [];
+  let st: number[] = [];
+  let length = nums.length;
+  nums = [...nums, ...nums];
+  console.log(nums);
+  const top = () => (st.length > 0 ? st[st.length - 1] : -1);
+  for (let i = nums.length - 1; i >= 0; i--) {
+    if (nums[i] >= top()) {
+      while (st.length > 0 && nums[i] >= top()) {
+        st.pop();
+      }
+      if (st.length > 0 && nums[i] < top()) {
+        res[i] = top();
+      } else {
+        res[i] = -1;
+      }
+    } else {
+      res[i] = top();
     }
-    // return res.slice(0, length);
-    return res
-};
+    if (nums[i] > top()) {
+      st.push(nums[i]);
+    }
+  }
+  // return res.slice(0, length);
+  return res;
+}
 
-console.log(nextGreaterElements([1,2,1]))
+console.log(nextGreaterElements([1, 2, 1]));
+
+function trap(height: number[]): number {
+  let res: number = 0;
+  let rMax: number[] = [];
+  let lMax: number[] = [];
+  let st: number[] = [];
+  const top = () => (st.length > 0 ? st[st.length - 1] : -1);
+  for (let i = height.length - 1; i >= 0; i--) {
+    if (height[i] >= top()) {
+      while (st.length > 0 && height[i] >= top()) {
+        st.pop();
+      }
+      rMax[i] = top();
+    } else {
+      rMax[i] = top();
+    }
+    if (height[i] > top()) {
+      st.push(height[i]);
+    }
+  }
+  while (st.length > 0) {
+    st.pop();
+  }
+  for (let i = 0; i < height.length; i++) {
+    if (height[i] >= top()) {
+      while (st.length > 0 && height[i] >= top()) {
+        st.pop();
+      }
+      lMax[i] = top();
+    } else {
+      lMax[i] = top();
+    }
+    if (height[i] > top()) {
+      st.push(height[i]);
+    }
+  }
+  for (let i = 0; i < height.length; i++) {
+    if (lMax[i] === -1 || rMax[i] === -1) {
+      continue;
+    }
+    let minVal = Math.min(lMax[i], rMax[i]);
+    res += minVal - height[i];
+  }
+  return res;
+}
+
+console.log(trap([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]));
