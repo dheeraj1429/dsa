@@ -104,3 +104,59 @@ cq.push(60);
 cq.pop();
 cq.push(60);
 console.log(cq.queue, cq.front, cq.rear);
+
+class MyCircularQueue {
+  currentSize: number;
+  queueMaxSize: number;
+  queue: number[];
+  front: number;
+  rear: number;
+  constructor(k: number) {
+    this.queueMaxSize = k;
+    this.currentSize = 0;
+    this.queue = new Array(k).fill(-1);
+    this.front = -1;
+    this.rear = -1;
+  }
+
+  enQueue(value: number): boolean {
+    if (this.queueMaxSize === this.currentSize) return false;
+    if (this.front === -1) {
+      this.front = (this.front + 1) % this.queueMaxSize;
+    }
+    this.rear = (this.rear + 1) % this.queueMaxSize;
+    this.queue[this.rear] = value;
+    this.currentSize++;
+    return true;
+  }
+
+  deQueue(): boolean {
+    if (this.currentSize === 0) return false;
+    this.currentSize--;
+    if (this.currentSize === 0) {
+      this.front = -1;
+      this.rear = -1;
+    } else {
+      this.front = (this.front + 1) % this.queueMaxSize;
+    }
+    return true;
+  }
+
+  Front(): number {
+    if (this.currentSize === 0 || this.front == -1) return -1;
+    return this.queue[this.front];
+  }
+
+  Rear(): number {
+    if (this.currentSize === 0) return -1;
+    return this.queue[this.rear];
+  }
+
+  isEmpty(): boolean {
+    return !(this.currentSize > 0);
+  }
+
+  isFull(): boolean {
+    return this.queueMaxSize === this.currentSize;
+  }
+}
