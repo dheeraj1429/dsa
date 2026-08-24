@@ -120,4 +120,72 @@ function kthCharacter(k: number): string {
   return String.fromCharCode(97 + (k - 1).toString(2).split("1").length - 1);
 }
 
-console.log(kthCharacter(2));
+// console.log(kthCharacter(2));
+
+// function subset(sets: number[][], idx: number, numbs: number[]): number[][] {
+//   if (idx >= numbs.length) return sets;
+//   let temp: number[][] = [];
+//   for (let j = 0; j < sets.length; j++) {
+//     temp.push([...sets[j], numbs[idx]]);
+//   }
+//   return subset(sets.concat(temp), idx + 1, numbs);
+// }
+// console.log(subset([[]], 0, [1, 2, 3]));
+
+// function subset(
+//   numbs: number[],
+//   ans: number[],
+//   idx: number,
+//   allSubsets: number[][],
+// ) {
+//   if (idx >= numbs.length) {
+//     allSubsets.push([...ans]);
+//     return;
+//   }
+
+//   ans.push(numbs[idx]);
+//   subset(numbs, ans, idx + 1, allSubsets);
+//   ans.pop();
+//   subset(numbs, ans, idx + 1, allSubsets);
+// }
+// let sets: number[][] = [];
+// subset([1, 2, 3], [], 0, sets);
+
+// function merged(arr: number[], st: number, mid: number, end: number) {
+//   let i = st,
+//     j = mid + 1;
+//   let temp: number[] = [];
+//   while (i <= mid && j <= end) {
+//     if (arr[i] < arr[j]) {
+//       temp.push(arr[i]);
+//       i += 1;
+//     } else {
+//       temp.push(arr[j]);
+//       j += 1;
+//     }
+//   }
+//   while (i <= mid) {
+//     temp.push(arr[i]);
+//     i += 1;
+//   }
+//   while (j <= end) {
+//     temp.push(arr[j]);
+//     j += 1;
+//   }
+//   for (let i = 0; i < temp.length; i++) {
+//     arr[st + i] = temp[i];
+//   }
+// }
+
+// function partition2(nums: number[], st: number, end: number) {
+//   if (st < end) {
+//     let mid = Math.floor((st + end) / 2);
+//     partition2(nums, st, mid);
+//     partition2(nums, mid + 1, end);
+//     merged(nums, st, mid, end);
+//   }
+// }
+
+// let ar = [10, 8, 2, 3, 19, 10, 1];
+// partition2(ar, 0, ar.length - 1);
+// console.log(ar);
