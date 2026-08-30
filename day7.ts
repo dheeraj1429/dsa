@@ -189,3 +189,112 @@ function kthCharacter(k: number): string {
 // let ar = [10, 8, 2, 3, 19, 10, 1];
 // partition2(ar, 0, ar.length - 1);
 // console.log(ar);
+
+/**
+ Do not return anything, modify arr in-place instead.
+ */
+function duplicateZeros(arr: number[]): void {
+  let i = 0,
+    j = arr.length - 1;
+  let count = 0;
+  while (i < arr.length) {
+    if (arr[i] === 0) {
+      while (arr[i] === 0) {
+        count += 1;
+        i += 1;
+      }
+      while (count > 0 && j != i && i < arr.length) {
+        arr[j] = arr[j - count];
+        j -= 1;
+      }
+      if (i < arr.length) {
+        arr[i] = 0;
+      }
+      i = i + count;
+      j = arr.length - 1;
+    } else {
+      count = 0;
+      i += 1;
+    }
+  }
+  if (count > 0 && i > j) {
+    arr[j] = 0;
+  }
+}
+
+// duplicateZeros([1,0,0,3,0,4,5,0])
+// duplicateZeros([1,0,2,3,0,4,5,0])
+// duplicateZeros([1,2,3])
+// duplicateZeros([0, 0, 0, 0, 0, 0, 0]);
+
+class ListNode {
+  val: number;
+  next: ListNode | null;
+  constructor(val?: number, next?: ListNode | null) {
+    this.val = val === undefined ? 0 : val;
+    this.next = next === undefined ? null : next;
+  }
+}
+
+class LinkedList {
+  head: ListNode | null;
+  constructor(head: ListNode | null) {
+    this.head = head;
+  }
+}
+
+// const l5 = new ListNode(5)
+// const l4 = new ListNode(4, l5)
+// const l3 = new ListNode(3, l4)
+// const l2 = new ListNode(2, l3)
+// const head = new ListNode(1, l2)
+// const head = new ListNode(3, new ListNode(5))
+const head = new ListNode(1, new ListNode(2, new ListNode(3)));
+
+function reverseBetween(
+  head: ListNode | null,
+  left: number,
+  right: number,
+): ListNode | null {
+  if (!head || head.next === null || left === right) return head;
+  let couter: number = 1;
+  let nodeBeforeLeft: ListNode | null = null;
+  let leftNode: ListNode | null = null;
+  let prev: ListNode | null = null;
+  let current: ListNode | null = head;
+  let next: ListNode | null = null;
+
+  while (current && couter <= right) {
+    next = current.next;
+    if (couter + 1 === left) {
+      nodeBeforeLeft = current;
+      leftNode = current.next;
+      if (nodeBeforeLeft) {
+        nodeBeforeLeft.next = null;
+      }
+    }
+    if (couter >= left && couter <= right) {
+      current.next = prev;
+      prev = current;
+    }
+    current = next;
+    if (next) {
+      next = next.next;
+    }
+    couter += 1;
+  }
+  if (current === null && next === null && !nodeBeforeLeft) return prev;
+  if (left === 1 && !nodeBeforeLeft) {
+    head.next = current;
+    return prev;
+  }
+  if (nodeBeforeLeft) nodeBeforeLeft.next = prev;
+  if (leftNode) leftNode.next = current;
+  return head;
+}
+
+// console.log(reverseBetween(head, 2, 4))
+// console.log(reverseBetween(head, 1, 2))
+// console.log(reverseBetween(head, 1, 1))
+// console.log(reverseBetween(head, 1, 2))
+console.log(reverseBetween(head, 2, 3)); // fail
