@@ -298,3 +298,37 @@ function reverseBetween(
 // console.log(reverseBetween(head, 1, 1))
 // console.log(reverseBetween(head, 1, 2))
 console.log(reverseBetween(head, 2, 3)); // fail
+
+function minimumDeletions(nums: number[]): number {
+  if (nums.length === 0) return 0;
+  if (nums.length === 1) return 1;
+  let max: number = 0;
+  let min: number = 0;
+  for (let i = 0; i < nums.length; i++) {
+    if (nums[max] < nums[i]) {
+      max = i;
+    }
+    if (nums[min] > nums[i]) {
+      min = i;
+    }
+  }
+  let minSteps: number[] = [];
+  let maxSteps: number[] = [];
+  minSteps.push(min + 1);
+  minSteps.push(nums.length - min);
+  maxSteps.push(max + 1);
+  maxSteps.push(nums.length - max);
+  let minStForMin = Math.min(...minSteps);
+  let minStForMax = Math.min(...maxSteps);
+  let minStForMinIdx,
+    minStForMaxIdx = 0;
+  minStForMinIdx = minSteps.findIndex((item) => item === minStForMin);
+  minStForMaxIdx = maxSteps.findIndex((item) => item === minStForMax);
+  if (minStForMinIdx === minStForMaxIdx)
+    return Math.max(minStForMin, minStForMax);
+  let maxStForMin = Math.max(...minSteps);
+  let maxStForMax = Math.max(...maxSteps);
+  let finalMinSteps = minStForMax + minStForMin;
+  let lessSteps = Math.min(finalMinSteps, maxStForMin, maxStForMax);
+  return lessSteps;
+}
